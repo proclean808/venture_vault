@@ -30,12 +30,14 @@ const env = {
   // App branding - update these values directly (do not use env vars)
   appName: "VentureVault",
   appSlug: "venture_vault",
-  // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
-  // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663392886701/6B93LzUZMb94Zp4wWwnUmY/icon-jTymVxBQRweawsDhvyaaSW.webp",
+  tagline: "Validate. Evaluate. Valuate. Secure.",
+  // S3 URL of the app logo
+  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663392886701/6B93LzUZMb94Zp4wWwnUmY/icon-refined-BCRMLjMEwqhbvv5QJ3idA9.webp",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
+  brandColor: "#0a7ea4",
+  accentColor: "#F59E0B",
 };
 
 const config: ExpoConfig = {
