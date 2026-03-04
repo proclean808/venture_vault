@@ -168,6 +168,21 @@ export default function VentureDetailScreen() {
             )}
           </ModuleSection>
 
+          {/* AI Advisor Section */}
+          <ModuleSection
+            title="AI Advisor"
+            icon="🤖"
+            isCompleted={false}
+            href="ai-advisor"
+            colors={colors}
+          >
+            <View className="gap-2 mt-3">
+              <Text className="text-sm text-muted">
+                Get AI-powered insights on validation, evaluation, GTM, IP strategy, and more
+              </Text>
+            </View>
+          </ModuleSection>
+
           {/* IP Assets Section */}
           <ModuleSection
             title="IP Vault"

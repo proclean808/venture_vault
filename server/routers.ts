@@ -2,6 +2,8 @@ import { COOKIE_NAME } from "../shared/const.js";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
+import { z } from "zod";
+import * as aiAnalysis from "./ai-analysis";
 
 export const appRouter = router({
   // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -17,12 +19,83 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  // AI Analysis Router
+  analysis: router({
+    runComplete: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(1),
+          description: z.string().min(1),
+          targetMarket: z.string().optional(),
+          fundingStage: z.string().optional(),
+          teamSize: z.number().optional(),
+        })
+      )
+      .mutation(({ input }) => aiAnalysis.runCompleteAnalysis(input)),
+
+    validateConcept: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(1),
+          description: z.string().min(1),
+          targetMarket: z.string().optional(),
+          fundingStage: z.string().optional(),
+          teamSize: z.number().optional(),
+        })
+      )
+      .mutation(({ input }) => aiAnalysis.analyzeConceptValidation(input)),
+
+    generateGTM: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(1),
+          description: z.string().min(1),
+          targetMarket: z.string().optional(),
+          fundingStage: z.string().optional(),
+          teamSize: z.number().optional(),
+        })
+      )
+      .mutation(({ input }) => {
+        const mockEval = { marketSize: 75 } as any;
+        return aiAnalysis.generateGTMStrategy(input, mockEval);
+      }),
+
+    generateIPStrategy: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(1),
+          description: z.string().min(1),
+          targetMarket: z.string().optional(),
+          fundingStage: z.string().optional(),
+          teamSize: z.number().optional(),
+        })
+      )
+      .mutation(({ input }) => aiAnalysis.generateIPStrategy(input)),
+
+    generateBrandKit: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(1),
+          description: z.string().min(1),
+          targetMarket: z.string().optional(),
+          fundingStage: z.string().optional(),
+          teamSize: z.number().optional(),
+        })
+      )
+      .mutation(({ input }) => aiAnalysis.generateBrandKit(input)),
+
+    identifyAIOpportunities: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(1),
+          description: z.string().min(1),
+          targetMarket: z.string().optional(),
+          fundingStage: z.string().optional(),
+          teamSize: z.number().optional(),
+        })
+      )
+      .mutation(({ input }) => aiAnalysis.identifyAIOpportunities(input)),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
