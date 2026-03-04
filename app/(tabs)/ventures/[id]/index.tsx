@@ -183,6 +183,21 @@ export default function VentureDetailScreen() {
             </View>
           </ModuleSection>
 
+          {/* Voice Advisor Section */}
+          <ModuleSection
+            title="Voice Advisor"
+            icon="🎙️"
+            isCompleted={false}
+            href="voice-advisor"
+            colors={colors}
+          >
+            <View className="gap-2 mt-3">
+              <Text className="text-sm text-muted">
+                Have a conversational deep-dive with AI to explore your venture
+              </Text>
+            </View>
+          </ModuleSection>
+
           {/* IP Assets Section */}
           <ModuleSection
             title="IP Vault"

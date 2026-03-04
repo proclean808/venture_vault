@@ -192,3 +192,18 @@
 - [x] Create analysis results display and recommendations
 - [ ] Add conversation history and follow-up questions
 - [ ] Implement streaming responses for real-time feedback
+
+
+## Voice-Interactive Questionnaire System
+- [x] Create conversational questionnaire engine
+- [x] Build dynamic question flow based on responses
+- [x] Implement context-aware question generation
+- [x] Create conversation history storage
+- [x] Implement deep research question generation
+- [x] Create personalized analysis based on conversation
+- [x] Build voice-interactive UI screen
+- [x] Implement conversation summary generation
+- [ ] Integrate native voice recognition (expo-speech-recognition)
+- [ ] Add text-to-speech for question delivery
+- [ ] Create follow-up question recommendations
+- [ ] Add conversation export functionality
